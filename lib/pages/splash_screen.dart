@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:classwork_2/pages/onboarding_screen.dart';
+
+import 'onboarding_screen1.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -9,49 +10,74 @@ class SplashScreen extends StatelessWidget {
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: .topCenter,
-            end: .bottomCenter,
-            colors: [Color(0xFFEDE7FF), Color(0xFFEAF4FF), Color(0xFFB7F5D6)],
+        height: double.infinity,
+        color: Colors.white,
+
+        child: SafeArea(
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                  'assets/images/carebridge_logo.png',
+                  width: 150,
+                  height: 150,
+                  fit: BoxFit.contain,
+                ),
+
+                const SizedBox(height: 24),
+
+                const Text(
+                  'CareBridge',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF14213D),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+
+                const Text(
+                  "Care That Stays Close, Even When You're Far",
+                  style: TextStyle(fontSize: 13, color: Color(0xFF3D4A66)),
+                ),
+
+                const SizedBox(height: 40),
+
+                SizedBox(
+                  width: 200,
+                  height: 50,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF5B49E8),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const OnboardingPage1(),
+                        ),
+                      );
+                    },
+
+                    child: const Text(
+                      'Continue',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-        child: Column(
-          crossAxisAlignment: .center,
-          children: [
-            const Spacer(),
-            Image.asset(
-              'assets/images/carebridge_logo.png',
-              width: 200,
-              height: 200,
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              'CareBridge',
-              style: TextStyle(fontSize: 24, fontWeight: .bold),
-            ),
-            const Text("Care That Stays Close, Even When You're Far"),
-            const Spacer(),
-            SizedBox(
-              width: 120,
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: const Duration(seconds: 5),
-                onEnd: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (context) => OnboardingScreen()),
-                  );
-                },
-                builder: (context, value, child) {
-                  return LinearProgressIndicator(value: value);
-                },
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text('Connecting care...'),
-            const SizedBox(height: 40),
-          ],
         ),
       ),
     );

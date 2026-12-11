@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:classwork_2/pages/login_screen.dart';
 
@@ -11,29 +10,6 @@ class SignupScreen extends StatelessWidget {
     final email = TextEditingController();
     final password = TextEditingController();
     final role = TextEditingController();
-
-    Widget field(String hint, TextEditingController controller) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: TextField(
-          controller: controller,
-          obscureText: hint == 'Password',
-          decoration: InputDecoration(
-            hintText: hint,
-            filled: true,
-            fillColor: const Color(0xFFD4D3D8),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 14,
-            ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide.none,
-            ),
-          ),
-        ),
-      );
-    }
 
     return Scaffold(
       body: SafeArea(
@@ -52,13 +28,60 @@ class SignupScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                field('Username', username),
-                field('Email', email),
-                field('Password', password),
-                field('Role', role),
-                const SizedBox(height: 8),
+                TextField(
+                  controller: username,
+                  decoration: InputDecoration(
+                    labelText: 'Username',
+                    filled: true,
+                    fillColor: const Color(0xFFD4D3D8),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: email,
+                  decoration: InputDecoration(
+                    labelText: 'Email',
+                    filled: true,
+                    fillColor: const Color(0xFFD4D3D8),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: password,
+                  decoration: InputDecoration(
+                    labelText: 'Password',
+                    filled: true,
+                    fillColor: const Color(0xFFD4D3D8),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: role,
+                  decoration: InputDecoration(
+                    labelText: 'Role',
+                    filled: true,
+                    fillColor: const Color(0xFFD4D3D8),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
                 Align(
-                  alignment: .centerLeft,
+                  alignment: .center,
                   child: SizedBox(
                     width: 120,
                     height: 44,
@@ -74,13 +97,15 @@ class SignupScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 Row(
+                  mainAxisAlignment: .center,
                   children: [
                     const Text(
-                      'Already have an account? ',
+                      
+                      'Already have an account?',
                       style: TextStyle(fontSize: 12),
                     ),
-                    GestureDetector(
-                      onTap: () {
+                    TextButton(
+                      onPressed: () {
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
@@ -88,13 +113,7 @@ class SignupScreen extends StatelessWidget {
                           ),
                         );
                       },
-                      child: const Text(
-                        'Login',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFF3F3FBF),
-                        ),
-                      ),
+                      child: const Text('Login'),
                     ),
                   ],
                 ),

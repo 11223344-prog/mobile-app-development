@@ -3,7 +3,7 @@ import 'package:classwork_2/pages/signup_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
-
+  
   @override
   Widget build(BuildContext context) {
     final username = TextEditingController();
@@ -21,6 +21,16 @@ class LoginScreen extends StatelessWidget {
                   mainAxisSize: .min,
                   crossAxisAlignment: .stretch,
                   children: [
+
+
+                      const SizedBox(height: 32),
+                    Image.asset(
+                      'assets/images/carebridge_logo.png',
+                      width: 150,
+                      height: 150,
+                    ), 
+                    
+                    
                     const Text(
                       'Welcome Back',
                       textAlign: .center,
@@ -30,7 +40,7 @@ class LoginScreen extends StatelessWidget {
                     TextField(
                       controller: username,
                       decoration: InputDecoration(
-                        hintText: 'Username',
+                        labelText: 'Username',
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
@@ -39,9 +49,8 @@ class LoginScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     TextField(
                       controller: password,
-                      obscureText: hidePassword,
                       decoration: InputDecoration(
-                        hintText: 'Password',
+                        labelText: 'Password',
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
@@ -86,11 +95,11 @@ class LoginScreen extends StatelessWidget {
                       mainAxisAlignment: .center,
                       children: [
                         const Text(
-                          "Don't have an account? ",
+                          "Don't have an account?",
                           style: TextStyle(fontSize: 12),
                         ),
-                        GestureDetector(
-                          onTap: () {
+                        TextButton(
+                          onPressed: () {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
@@ -98,22 +107,11 @@ class LoginScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          child: const Text(
-                            'sign up',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Color(0xFF5B2FC0),
-                            ),
-                          ),
+                          child: const Text('sign up'),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 32),
-                    Image.asset(
-                      'assets/images/carebridge_logo.png',
-                      width: 150,
-                      height: 150,
-                    ),
+                  
                   ],
                 );
               },

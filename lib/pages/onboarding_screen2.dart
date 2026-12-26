@@ -9,6 +9,8 @@ class OnboardingPage2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const purple = Color(0xFF5B49E8);
+    final size = MediaQuery.sizeOf(context);
+    final isTablet = size.width >= 600;
 
     Widget dot(int i) {
       return Container(
@@ -24,12 +26,92 @@ class OnboardingPage2 extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7FC),
-
       body: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
+            Column(
+              children: [
+                const SizedBox(height: 48),
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isTablet ? 56 : 32,
+                      ),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: isTablet ? 560 : 380,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 10,
+                          children: [
+                            Text(
+                              'Easy Service Booking',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: isTablet ? 34 : 24,
+                                fontWeight: FontWeight.bold,
+                                color: const Color(0xFF14142B),
+                              ),
+                            ),
+                            Text(
+                              'Schedule home care, physiotherapy, or nursing visits in just a few taps.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: isTablet ? 18 : 15,
+                                color: const Color(0xFF6B6B80),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [dot(0), dot(1), dot(2)],
+                ),
+                Padding(
+                  padding: EdgeInsets.all(isTablet ? 40 : 24),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: isTablet ? 520 : 380),
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: isTablet ? 56 : 50,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: purple,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const OnboardingPage3(),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          'Next',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Positioned(
+              top: 4,
+              right: 8,
               child: TextButton(
                 onPressed: () {
                   Navigator.pushReplacement(
@@ -39,73 +121,11 @@ class OnboardingPage2 extends StatelessWidget {
                     ),
                   );
                 },
-                child: const Text(
+                child: Text(
                   'Skip',
-                  style: TextStyle(color: Colors.black87),
-                ),
-              ),
-            ),
-
-            const Expanded(
-              child: Center(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 32),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 10,
-                    children: [
-                      Text(
-                        'Easy Service Booking',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF14142B),
-                        ),
-                      ),
-                      Text(
-                        'Schedule home care, physiotherapy, or nursing visits in just a few taps.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Color(0xFF6B6B80),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [dot(0), dot(1), dot(2)],
-            ),
-
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: purple,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const OnboardingPage3(),
-                      ),
-                    );
-                  },
-                  child: const Text(
-                    'Next',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontSize: isTablet ? 16 : 14,
                   ),
                 ),
               ),

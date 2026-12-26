@@ -23,20 +23,6 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
-  InputDecoration _fieldDecoration(String hint) {
-    return InputDecoration(
-      hintText: hint,
-      hintStyle: const TextStyle(color: Color(0xFF4A4A4F), fontSize: 15),
-      filled: true,
-      fillColor: const Color(0xFFD1D1D6),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide.none,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
@@ -69,24 +55,88 @@ class _SignupScreenState extends State<SignupScreen> {
                   const SizedBox(height: 28),
                   TextField(
                     controller: username,
-                    decoration: _fieldDecoration('Username'),
+                    decoration: InputDecoration(
+                      hintText: 'Username',
+                      hintStyle: const TextStyle(
+                        color: Color(0xFF4A4A4F),
+                        fontSize: 15,
+                      ),
+                      filled: true,
+                      fillColor: const Color(0xFFD1D1D6),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 16,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   TextField(
                     controller: email,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: _fieldDecoration('Email'),
+                    decoration: InputDecoration(
+                      hintText: 'Email',
+                      hintStyle: const TextStyle(
+                        color: Color(0xFF4A4A4F),
+                        fontSize: 15,
+                      ),
+                      filled: true,
+                      fillColor: const Color(0xFFD1D1D6),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 16,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   TextField(
                     controller: password,
                     obscureText: true,
-                    decoration: _fieldDecoration('Password'),
+                    decoration: InputDecoration(
+                      hintText: 'Password',
+                      hintStyle: const TextStyle(
+                        color: Color(0xFF4A4A4F),
+                        fontSize: 15,
+                      ),
+                      filled: true,
+                      fillColor: const Color(0xFFD1D1D6),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 16,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   TextField(
                     controller: role,
-                    decoration: _fieldDecoration('Role'),
+                    decoration: InputDecoration(
+                      hintText: 'Role',
+                      hintStyle: const TextStyle(
+                        color: Color(0xFF4A4A4F),
+                        fontSize: 15,
+                      ),
+                      filled: true,
+                      fillColor: const Color(0xFFD1D1D6),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 16,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 24),
                   Center(

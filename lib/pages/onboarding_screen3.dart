@@ -11,18 +11,6 @@ class OnboardingPage3 extends StatelessWidget {
     final size = MediaQuery.sizeOf(context);
     final isTablet = size.width >= 600;
 
-    Widget dot(int i) {
-      return Container(
-        margin: const EdgeInsets.symmetric(horizontal: 3),
-        width: i == 2 ? 22 : 7,
-        height: 7,
-        decoration: BoxDecoration(
-          color: i == 2 ? purple : const Color(0xFFD5D3E2),
-          borderRadius: BorderRadius.circular(4),
-        ),
-      );
-    }
-
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7FC),
       body: SafeArea(
@@ -68,10 +56,41 @@ class OnboardingPage3 extends StatelessWidget {
                     ),
                   ),
                 ),
+
+                // three dots (last one is active)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [dot(0), dot(1), dot(2)],
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      width: 7,
+                      height: 7,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD5D3E2),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      width: 7,
+                      height: 7,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD5D3E2),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      width: 22,
+                      height: 7,
+                      decoration: BoxDecoration(
+                        color: purple,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ],
                 ),
+
                 Padding(
                   padding: EdgeInsets.all(isTablet ? 40 : 24),
                   child: ConstrainedBox(

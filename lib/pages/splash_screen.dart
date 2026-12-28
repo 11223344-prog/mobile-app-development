@@ -7,112 +7,105 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    final isTablet = size.width >= 600;
-    final logoSize = isTablet
-        ? (size.shortestSide * 0.28).clamp(180.0, 240.0)
-        : (size.width * 0.38).clamp(120.0, 165.0);
+    // MediaQuery: screen width
+    final width = MediaQuery.of(context).size.width;
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Stack(
-        children: [
-          Positioned(
-            top: -size.shortestSide * 0.22,
-            right: -size.shortestSide * 0.18,
-            child: Container(
-              width: size.shortestSide * 0.55,
-              height: size.shortestSide * 0.55,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFF5B49E8).withValues(alpha: 0.08),
+      body: SafeArea(
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // circle 1 (behind)
+            Positioned(
+              top: -width * 0.1,
+              left: -width * 0.1,
+              child: CircleAvatar(
+                radius: width * 0.25,
+                backgroundColor: Colors.deepPurple.shade50,
               ),
             ),
-          ),
-          Positioned(
-            bottom: -size.shortestSide * 0.25,
-            left: -size.shortestSide * 0.2,
-            child: Container(
-              width: size.shortestSide * 0.65,
-              height: size.shortestSide * 0.65,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFF5B49E8).withValues(alpha: 0.06),
+
+            // circle 2 (behind)
+            Positioned(
+              bottom: -width * 0.1,
+              right: -width * 0.1,
+              child: CircleAvatar(
+                radius: width * 0.25,
+                backgroundColor: Colors.deepPurple.shade50,
               ),
             ),
-          ),
-          SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isTablet ? 56 : 24,
-                  vertical: 24,
-                ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: isTablet ? 540 : 380),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        'assets/images/carebridge_logo.png',
-                        width: logoSize,
-                        height: logoSize,
-                        fit: BoxFit.contain,
-                      ),
-                      SizedBox(height: isTablet ? 32 : 24),
-                      Text(
-                        'CareBridge',
-                        style: TextStyle(
-                          fontSize: isTablet ? 34 : 22,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF14213D),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        "Care That Stays Close, Even When You're Far",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: isTablet ? 18 : 13,
-                          color: const Color(0xFF3D4A66),
-                        ),
-                      ),
-                      SizedBox(height: isTablet ? 48 : 40),
-                      SizedBox(
-                        width: isTablet ? 280 : 200,
-                        height: isTablet ? 56 : 50,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF5B49E8),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const OnboardingPage1(),
-                              ),
-                            );
-                          },
-                          child: Text(
-                            'Continue',
-                            style: TextStyle(
-                              fontSize: isTablet ? 18 : 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/carebridge_logo.png',
+                    width: 150,
+                    height: 150,
+                    fit: BoxFit.contain,
                   ),
-                ),
+
+                  const SizedBox(height: 24),
+
+                  const Text(
+                    'CareBridge',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF14213D),
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24),
+                    child: Text(
+                      "Care That Stays Close, Even When You're Far",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13, color: Color(0xFF3D4A66)),
+                    ),
+                  ),
+
+                  const SizedBox(height: 40),
+
+                  SizedBox(
+                    width: 200,
+                    height: 50,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF5B49E8),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const OnboardingPage1(),
+                          ),
+                        );
+                      },
+
+                      child: const Text(
+                        'Continue',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

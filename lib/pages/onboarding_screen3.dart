@@ -8,50 +8,82 @@ class OnboardingPage3 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const purple = Color(0xFF5B49E8);
-    final size = MediaQuery.sizeOf(context);
-    final isTablet = size.width >= 600;
+
+    // MediaQuery: screen width
+    final width = MediaQuery.of(context).size.width;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7FC),
       body: SafeArea(
         child: Stack(
+          clipBehavior: Clip.none,
           children: [
+            // circle 1 (behind)
+            Positioned(
+              top: -width * 0.1,
+              left: -width * 0.1,
+              child: CircleAvatar(
+                radius: width * 0.25,
+                backgroundColor: Colors.deepPurple.shade50,
+              ),
+            ),
+
+            // circle 2 (behind)
+            Positioned(
+              bottom: -width * 0.1,
+              right: -width * 0.1,
+              child: CircleAvatar(
+                radius: width * 0.25,
+                backgroundColor: Colors.deepPurple.shade50,
+              ),
+            ),
+
             Column(
               children: [
-                const SizedBox(height: 48),
-                Expanded(
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LoginScreen(),
+                        ),
+                      );
+                    },
+                    child: const Text(
+                      'Skip',
+                      style: TextStyle(color: Colors.black87),
+                    ),
+                  ),
+                ),
+
+                const Expanded(
                   child: Center(
-                    child: SingleChildScrollView(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: isTablet ? 56 : 32,
-                      ),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: isTablet ? 560 : 380,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          spacing: 10,
-                          children: [
-                            Text(
-                              'Stay Connected Anywhere',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: isTablet ? 34 : 24,
-                                fontWeight: FontWeight.bold,
-                                color: const Color(0xFF14142B),
-                              ),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 32),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 10,
+                        children: [
+                          Text(
+                            'Stay Connected Anywhere',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF14142B),
                             ),
-                            Text(
-                              "Communicate easily through calls, messages, and real-time updates—even when you're far.",
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: isTablet ? 18 : 15,
-                                color: const Color(0xFF6B6B80),
-                              ),
+                          ),
+                          Text(
+                            "Communicate easily through calls, messages, and real-time updates—even when you're far.",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: Color(0xFF6B6B80),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -92,61 +124,37 @@ class OnboardingPage3 extends StatelessWidget {
                 ),
 
                 Padding(
-                  padding: EdgeInsets.all(isTablet ? 40 : 24),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: isTablet ? 520 : 380),
-                    child: SizedBox(
-                      width: double.infinity,
-                      height: isTablet ? 56 : 50,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: purple,
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
+                  padding: const EdgeInsets.all(24),
+                  child: SizedBox(
+                    width: 300,
+                    height: 50,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: purple,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        onPressed: () {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const LoginScreen(),
-                            ),
-                          );
-                        },
-                        child: const Text(
-                          'Get Started',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                      ),
+                      onPressed: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginScreen(),
                           ),
+                        );
+                      },
+                      child: const Text(
+                        'Get Started',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
                   ),
                 ),
               ],
-            ),
-            Positioned(
-              top: 4,
-              right: 8,
-              child: TextButton(
-                onPressed: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const LoginScreen(),
-                    ),
-                  );
-                },
-                child: Text(
-                  'Skip',
-                  style: TextStyle(
-                    color: Colors.black87,
-                    fontSize: isTablet ? 16 : 14,
-                  ),
-                ),
-              ),
             ),
           ],
         ),

@@ -59,7 +59,7 @@ class LoginScreen extends StatelessWidget {
                           const Text(
                             'Welcome Back',
                             textAlign: .center,
-                            style: TextStyle(fontSize: 26, fontWeight: .bold),
+                            style: TextStyle(fontSize: 26, fontWeight: .bold,)
                           ),
                           const SizedBox(height: 40),
                           TextField(
@@ -146,48 +146,7 @@ class LoginScreen extends StatelessWidget {
                               crossAxisSpacing: 10,
                               mainAxisSpacing: 10,
                               childAspectRatio: 1.5,
-                              children: [
-                                Container(
-                                  color: Colors.purple.shade50,
-                                  child: const Column(
-                                    mainAxisAlignment: .center,
-                                    children: [
-                                      Icon(Icons.home),
-                                      Text('Home Care'),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  color: Colors.purple.shade50,
-                                  child: const Column(
-                                    mainAxisAlignment: .center,
-                                    children: [
-                                      Icon(Icons.accessibility_new),
-                                      Text('Physiotherapy'),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  color: Colors.purple.shade50,
-                                  child: const Column(
-                                    mainAxisAlignment: .center,
-                                    children: [
-                                      Icon(Icons.medical_services),
-                                      Text('Nursing'),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  color: Colors.purple.shade50,
-                                  child: const Column(
-                                    mainAxisAlignment: .center,
-                                    children: [
-                                      Icon(Icons.chat),
-                                      Text('Companionship'),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                          
                             ),
                           ),
                           const SizedBox(height: 24),
